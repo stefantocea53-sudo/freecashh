@@ -1,1 +1,384 @@
-,
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Paid to Play</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 35%, rgba(0, 199, 77, 0.28) 0%, rgba(0, 160, 60, 0.12) 30%, transparent 65%),
+      linear-gradient(180deg, #0d0f1a 0%, #0a0b14 50%, #080910 100%);
+    background-attachment: fixed;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  body > * { position: relative; z-index: 1; }
+
+  /* ── DEVICE PAGE ── */
+  #devicePage {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 32px 20px;
+    text-align: center;
+  }
+
+  #devicePage .logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  #devicePage .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #devicePage h1 {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: #fff;
+    max-width: 300px;
+  }
+
+  #devicePage p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    max-width: 280px;
+    line-height: 1.5;
+  }
+
+  .device-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 24px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    max-width: 320px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .device-btn:active { transform: scale(0.97); }
+
+  .device-btn.ios {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #fff;
+  }
+  .device-btn.android {
+    background: #00C74D;
+    border: 1px solid #00C74D;
+    color: #000;
+    box-shadow: 0 4px 24px rgba(0,199,77,0.3);
+  }
+
+  /* ── BONUS PAGE ── */
+  #bonusPage {
+    display: none;
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 32px 20px 160px;
+    text-align: center;
+  }
+
+  .bonus-icon {
+    font-size: 56px;
+    line-height: 1;
+    animation: pop 0.4s ease;
+  }
+  @keyframes pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    80% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .bonus-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,199,77,0.12);
+    border: 1px solid rgba(0,199,77,0.3);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #00C74D;
+    letter-spacing: 0.5px;
+  }
+
+  .bonus-title {
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.15;
+    max-width: 320px;
+  }
+  .bonus-title .green { color: #00C74D; }
+
+  .bonus-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.55;
+    max-width: 300px;
+  }
+
+  .bonus-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 340px;
+    text-align: left;
+  }
+
+  .bonus-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 12px 16px;
+  }
+
+  .step-num {
+    width: 32px;
+    height: 32px;
+    background: rgba(0,199,77,0.15);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: #00C74D;
+    flex-shrink: 0;
+  }
+
+  .step-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.4;
+  }
+  .step-text strong { color: #fff; }
+
+  /* ── STICKY FOOTER ── */
+  .sticky-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(180deg, transparent 0%, #090a12 28%);
+    padding: 20px 16px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 100;
+  }
+
+  .footer-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.3px;
+  }
+
+  .store-buttons {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .store-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 12px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform 0.15s ease;
+    cursor: pointer;
+  }
+  .store-btn:active { transform: scale(0.97); }
+
+  .store-btn.apple {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #fff;
+  }
+  .store-btn.google {
+    background: #00C74D;
+    border: 1px solid #00C74D;
+    color: #000;
+  }
+
+  .store-btn .text-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.2;
+  }
+  .store-btn .small { font-size: 10px; font-weight: 400; opacity: 0.7; }
+  .store-btn .big   { font-size: 15px; font-weight: 800; }
+
+  /* iOS-only: hide android btn, vice versa */
+  body.device-ios  .btn-android { display: none !important; }
+  body.device-android .btn-ios  { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ────────────── STEP 1: device selection ────────────── -->
+<div id="devicePage">
+  <div class="logo">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAIAAAD6XpeDAAAQAElEQVR4Aeydf4xc1XXHz8zbWe+yu9jEP4gNlIAN5octaCGFOAZKGgjEjgNqKUWCCgn1j6QgoGqx4gZEJIJTK/kjhF8pUSVCXKRWSlWi/LAs2kASbKpAIdCkpARaOwHiYkONjWGX2e3nvDM78+bHe3vn3WNnqRidOXvfued+37nne+99d94bj6uVn970nrxLM1AVkSneHhqYWQU12+Kx5DhGpeRVwBOJ1yIOIBaGiAOUiAOIYzzuUEqejYh4LR7T18JwgXIBcYzHHUrJsxERr0lWPIghuEC5gDjG4w6l5NmIiNckKx7EEFygXEAc43GHUvJsRMRrkhUPYgguUC4gjvG4Qyl5NiLiNcmKBzEEFygXEMd43KGUPDr5nrwbM6Dk2XSO1/Q/HsQQXKBcQBzjcYdS8mw6x2uSFQ9iCC5QpUBo1OPzOFYLLF47Qil5NiLiNWHFgxiCC5QLiGM87lBKXvxoMgSSZYV47QLlAmJ9mZ1QSp6NiHhND+NBDMEFygXEMR53KCXPBle8JlnxIIbgAuUC4hiPO5SSZyMiXpOseBBD6Akl9akiGa8L0uGDxQQ7BXRPoQppVlFGmofdBeKb6Qa0daRb07TbWM6i5NmIiNeEFQ9iCG1Q9alKfSolZhL7cGVgydDhK+Yf0ymLjl2BdNixmGCngO4pVCHNKspI8zAtcFJOTQBSn0yDSaOSHltT60KeFum7SR6UkleO9u5WUnYw9oQSCGuIcrZkZN6qo066fNnqa078yHXHX/CXiz9y5+JLD5nctvjjG5ddesvJn7x2+YWEQTAChSoWu9ifEO2YJSUvj9h+7YTVb5M8f1HaJqU+yWBnPpGyu5ddcc+CS+4a+tgdtY+ur551lZx6rhx9yGSdLOWMnPeLtfMJAyIvXvrB4YFBIhRClT4mk0gfznn5MbuSFzJeQnzEY+ZpLkgHgzqpkiAG++bFV5Ay0rdSFrxP5nCW36AMSkIYEPnA6CXE1uKPmGfqvuWQ4K0Qr5U8ozFeE1YsCCmAtrcmmG0bTlrz1dE1DHaSRcoAn1XCMCK2Fn9pcCHdxzHELcRHyYsfAoZAWFYoo5U2NpN6eVv1gVO5mN02cN7RMgpmvzIu9Vf27+4QjP3ihPjfWD2zxZ9tUGeaf8CWyU8vWCUvhOQQH8IKcevhA3M0Zs6JXL78XC4qXMwwlJBv73j8rIduWLz1+sXfX9+Srdev23rztl//rARgcROWBONPEs2kOtenen..." alt="Freecash">
+  </div>
+
+  <h1>What device are you using?</h1>
+  <p>Select your device to get started with the right app</p>
+
+  <button class="device-btn ios" onclick="selectDevice('ios')">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+    </svg>
+    <span>iPhone (iOS)</span>
+  </button>
+
+  <button class="device-btn android" onclick="selectDevice('android')">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 1.23 12.95 1 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.3 1.3C6.97 3.26 6 5.01 6 7h12c0-1.99-.97-3.75-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/>
+    </svg>
+    <span>Android</span>
+  </button>
+</div>
+
+<!-- ────────────── STEP 2: bonus message ────────────── -->
+<div id="bonusPage">
+  <div class="bonus-icon">🎉</div>
+
+  <div class="bonus-badge">
+    ✦ &nbsp;EXCLUSIVE OFFER — $10 BONUS
+  </div>
+
+  <h2 class="bonus-title">
+    One step left to claim your<br><span class="green">$10 welcome bonus</span>
+  </h2>
+
+  <p class="bonus-desc">
+    When signing up, make sure to select <strong style="color:#fff;">21+</strong> as your age group — this unlocks your $10 bonus and access to the highest-paying offers.
+  </p>
+
+  <div class="bonus-steps">
+    <div class="bonus-step">
+      <div class="step-num">1</div>
+      <div class="step-text">Download the app using the button below</div>
+    </div>
+    <div class="bonus-step">
+      <div class="step-num">2</div>
+      <div class="step-text">Create your account &amp; select <strong>21+</strong> when prompted</div>
+    </div>
+    <div class="bonus-step">
+      <div class="step-num">3</div>
+      <div class="step-text"><strong style="color:#00C74D;">$10 bonus</strong> added instantly — start earning right away</div>
+    </div>
+  </div>
+</div>
+
+<!-- ────────────── STICKY FOOTER ────────────── -->
+<div class="sticky-footer" id="stickyFooter" style="display:none;">
+  <div class="footer-label" id="footerLabel">Download &amp; claim your $10 bonus</div>
+  <div class="store-buttons">
+    <!-- iOS button -->
+    <a href="https://apps.apple.com/app/freecash-earn-play-win/id1575580127"
+       class="store-btn apple btn-ios"
+       target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+      </svg>
+      <div class="text-col">
+        <span class="small">Download for</span>
+        <span class="big">iOS</span>
+      </div>
+    </a>
+    <!-- Android button -->
+    <a href="https://play.google.com/store/apps/details?id=com.freecash.android"
+       class="store-btn google btn-android"
+       target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 1.23 12.95 1 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.3 1.3C6.97 3.26 6 5.01 6 7h12c0-1.99-.97-3.75-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/>
+      </svg>
+      <div class="text-col">
+        <span class="small">Download for</span>
+        <span class="big">Android</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<script>
+  function selectDevice(device) {
+    // tag body so CSS hides the wrong button
+    document.body.classList.add('device-' + device);
+
+    // swap pages
+    document.getElementById('devicePage').style.display = 'none';
+    const bp = document.getElementById('bonusPage');
+    bp.style.display = 'flex';
+
+    // show footer
+    document.getElementById('stickyFooter').style.display = 'flex';
+
+    // update footer label
+    const label = document.getElementById('footerLabel');
+    label.textContent = device === 'ios'
+      ? '⬇ Download for iOS & claim your $10'
+      : '⬇ Download for Android & claim your $10';
+
+    // smooth scroll top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
